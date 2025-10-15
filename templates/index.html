@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Research Tool</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fa-solid fa-building"></i>AI Real Estate Research & Q/A Platform</h1>
+
+    </header>
+
+    <div class="container">
+        <!-- URL Input Form -->
+        <form method="post">
+            <label><i class="fa-solid fa-link"></i> URL 1:</label>
+            <input type="text" name="url1">
+
+            <label><i class="fa-solid fa-link"></i> URL 2:</label>
+            <input type="text" name="url2">
+
+            <label><i class="fa-solid fa-link"></i> URL 3:</label>
+            <input type="text" name="url3">
+
+            <button type="submit" name="process_urls"><i class="fa-solid fa-cloud-arrow-down"></i> Process URLs</button>
+        </form>
+
+        {% if message %}
+            <p class="status"><i class="fa-solid fa-circle-info"></i> {{ message|safe }}</p>
+        {% endif %}
+
+        <hr>
+
+        <!-- Question Form -->
+        <form method="post">
+            <label><i class="fa-solid fa-question-circle"></i> Ask a Question:</label>
+            <input type="text" name="query">
+            <button type="submit" name="ask_question"><i class="fa-solid fa-paper-plane"></i> Submit</button>
+        </form>
+
+        {% if answer %}
+            <div class="answer-box">
+                <h2><i class="fa-solid fa-lightbulb"></i> Answer:</h2>
+                <p>{{ answer }}</p>
+            </div>
+        {% endif %}
+
+        {% if sources %}
+            <h3><i class="fa-solid fa-book"></i> Sources:</h3>
+            <ul>
+            {% for source in sources %}
+                <li><a href="{{ source }}" target="_blank"><i class="fa-solid fa-link"></i> {{ source }}</a></li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</body>
+</html>
